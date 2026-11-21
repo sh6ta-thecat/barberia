@@ -1,0 +1,192 @@
+/* ============================================================
+   assets/css/panel.css — Layout común de paneles (admin / barbero)
+   ============================================================ */
+.panel-body {
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* Variables por tipo de panel */
+.panel-layout--admin    { --accent: #c9a227; --accent-ink: #111827; }
+.panel-layout--barbero  { --accent: #10b981; --accent-ink: #052e2b; }
+
+.panel-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.panel-sidebar {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 1.25rem 1rem;
+    position: sticky; top: 0; height: 100vh;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+    border-right: 1px solid #1e293b;
+}
+.panel-sidebar--barbero { background: #062a25; border-right-color: #064e3b; }
+
+.panel-brand {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .5rem .5rem 1.25rem;
+    border-bottom: 1px solid #1e293b;
+    margin-bottom: 1rem;
+}
+.panel-sidebar--barbero .panel-brand { border-bottom-color: #064e3b; }
+
+.panel-brand-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 1.2rem;
+}
+.panel-brand-text strong { display: block; color: #fff; font-size: 1rem; }
+.panel-brand-text small  { color: #94a3b8; font-size: .78rem; }
+
+/* ---------- Nav ---------- */
+.panel-nav {
+    display: flex; flex-direction: column; gap: .15rem;
+    flex: 1;
+}
+.panel-nav-label {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .08em;
+    color: #64748b; padding: 1rem .65rem .35rem;
+}
+.panel-link {
+    display: flex; align-items: center; gap: .6rem;
+    color: #cbd5e1; text-decoration: none;
+    padding: .6rem .75rem; border-radius: 10px;
+    font-size: .92rem; font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.panel-link .ico { font-size: 1rem; width: 1.2rem; text-align: center; }
+.panel-link:hover { background: #1e293b; color: #fff; }
+.panel-sidebar--barbero .panel-link:hover { background: #064e3b; }
+
+.panel-link.is-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+}
+.panel-link.is-active:hover { background: var(--accent); }
+
+.panel-link--danger { color: #fca5a5; margin-top: .5rem; }
+.panel-link--danger:hover { background: #7f1d1d; color: #fff; }
+
+/* ---------- Tip del barbero ---------- */
+.panel-sidebar-footer { margin-top: auto; padding-top: 1rem; }
+.panel-tip {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: .75rem .85rem;
+    font-size: .82rem; color: #cbd5e1;
+}
+.panel-tip strong { color: #fff; display: block; margin-bottom: .25rem; }
+.panel-tip p { margin: 0; }
+
+/* ---------- Main ---------- */
+.panel-main {
+    display: flex; flex-direction: column;
+    min-width: 0;
+}
+
+.panel-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap;
+    padding: 1.25rem 1.75rem;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky; top: 0; z-index: 30;
+}
+.panel-topbar-left h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.panel-subtitle { margin: .15rem 0 0; color: #64748b; font-size: .88rem; }
+
+.panel-user { display: flex; align-items: center; gap: .65rem; }
+.avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: 1rem;
+}
+.panel-user-meta { display: flex; flex-direction: column; line-height: 1.15; }
+.panel-user-name { font-weight: 600; font-size: .92rem; }
+.panel-user-role { font-size: .76rem; color: #64748b; text-transform: capitalize; }
+
+.panel-content {
+    padding: 1.5rem 1.75rem 3rem;
+    flex: 1;
+}
+
+/* ---------- KPIs ---------- */
+.kpi-grid {
+    display: grid; gap: 1rem; margin-bottom: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.kpi {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 1px 2px rgba(15,23,42,.05);
+    transition: box-shadow .15s, transform .15s;
+}
+.kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+.kpi .label { color: #64748b; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.kpi .value { font-size: 1.7rem; font-weight: 700; margin-top: .35rem; color: #0f172a; }
+
+/* ---------- Toolbar (filtros) ---------- */
+.toolbar {
+    display: flex; gap: .6rem; flex-wrap: wrap; align-items: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: .75rem .9rem;
+    margin-bottom: 1rem;
+}
+.toolbar label {
+    display: inline-flex; flex-direction: column; gap: .2rem;
+    font-size: .78rem; color: #64748b; font-weight: 600;
+}
+.toolbar input, .toolbar select {
+    padding: .45rem .65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit; font-size: .88rem;
+    background: #fff;
+}
+.toolbar input:focus, .toolbar select:focus {
+    outline: none; border-color: var(--accent); box-shadow: var(--ring);
+}
+
+/* ---------- Breadcrumb / page header ---------- */
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.page-header h2 { margin: 0; }
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    text-align: center; padding: 2.5rem 1rem;
+    background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px;
+    color: #64748b;
+}
+.empty-state h3 { color: #0f172a; margin-bottom: .35rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .panel-layout { grid-template-columns: 1fr; }
+    .panel-sidebar {
+        position: static; height: auto;
+        flex-direction: column;
+    }
+    .panel-nav { flex-direction: row; flex-wrap: wrap; }
+    .panel-nav-label { display: none; }
+    .panel-link { padding: .5rem .65rem; font-size: .85rem; }
+    .panel-sidebar-footer { display: none; }
+    .panel-topbar { padding: 1rem 1.1rem; }
+    .panel-content { padding: 1rem 1.1rem 2.5rem; }
+}

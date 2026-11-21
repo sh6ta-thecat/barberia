@@ -1,0 +1,83 @@
+/* assets/css/admin.css — estilos específicos del panel */
+.admin-body { background: #f1f5f9; }
+.admin-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 1.25rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.admin-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+.admin-sidebar nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: .5rem .65rem;
+    border-radius: 8px;
+    font-size: .93rem;
+}
+.admin-sidebar nav a:hover { background: #1f2937; color: #fff; }
+.admin-sidebar nav a.active { background: #c9a227; color: #111827; font-weight: 600; }
+.admin-sidebar hr { border: none; border-top: 1px solid #1f2937; margin: .75rem 0; }
+
+.admin-main { padding: 1.25rem 1.5rem 3rem; }
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+.admin-topbar h1 { margin: 0; font-size: 1.45rem; }
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.kpi {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.kpi .label { color: #6b7280; font-size: .82rem; }
+.kpi .value { font-size: 1.6rem; font-weight: 700; margin-top: .25rem; }
+
+.toolbar {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.toolbar input, .toolbar select {
+    padding: .45rem .65rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+@media (max-width: 800px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { position: static; height: auto; }
+    .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+}
