@@ -39,12 +39,19 @@ include __DIR__ . '/../includes/navbar.php';
         <div class="services-grid">
             <?php foreach ($servicios as $s): ?>
                 <article class="service-card">
+                    <?php 
+                    // Verificamos si hay imagen en la BD y si el archivo existe físicamente
+                    $rutaImg = BASE_URL . '/../assets/img/servicios/' . $s['imagen'];
+                    $tieneImagen = !empty($s['imagen']) && file_exists(__DIR__ . '/../assets/img/servicios/' . $s['imagen']);
+                    ?>
+                    
                     <div class="service-card-img img-placeholder"
-                         style="<?php if (!empty($s['imagen'])): ?>background-image:url('<?= htmlspecialchars(BASE_URL . '/../assets/img/servicios/' . $s['imagen']) ?>');<?php endif; ?>">
-                        <?php if (empty($s['imagen'])): ?>
+                         style="<?= $tieneImagen ? "background-image:url('$rutaImg'); background-size: cover;" : '' ?>">
+                        <?php if (!$tieneImagen): ?>
                             <?= htmlspecialchars($s['nombre']) ?>
                         <?php endif; ?>
                     </div>
+                    
                     <div class="service-card-body">
                         <h3><?= htmlspecialchars($s['nombre']) ?></h3>
                         <p class="service-card-price">
@@ -67,7 +74,7 @@ include __DIR__ . '/../includes/navbar.php';
 <section class="about-block">
     <div class="about-grid">
         <div class="about-photo"
-             style="background-image:url('<?= BASE_URL ?>/../assets/img/about-photo.jpg');">
+             style="background-image:url('<?= BASE_URL ?>/../assets/img/about-photo.png');">
         </div>
         <div class="about-text">
             <p class="lead">

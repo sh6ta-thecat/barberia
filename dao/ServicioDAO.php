@@ -63,18 +63,19 @@ class ServicioDAO
         return $total > 0 ? $total : DURACION_DEFAULT_MIN;
     }
 
-    public function crear(
+        public function crear(
         string $nombre,
         ?string $descripcion,
         float $precio,
         int $duracionMin,
-        string $categoria = 'general'
+        string $categoria = 'general',
+        ?string $imagen = null
     ): int {
         $stmt = $this->pdo->prepare(
-            "INSERT INTO servicio (nombre, descripcion, precio, duracion_min, categoria)
-             VALUES (?, ?, ?, ?, ?)"
+            "INSERT INTO servicio (nombre, descripcion, precio, duracion_min, categoria, imagen)
+             VALUES (?, ?, ?, ?, ?, ?)"
         );
-        $stmt->execute([$nombre, $descripcion, $precio, $duracionMin, $categoria]);
+        $stmt->execute([$nombre, $descripcion, $precio, $duracionMin, $categoria, $imagen]);
         return (int)$this->pdo->lastInsertId();
     }
 
@@ -85,16 +86,30 @@ class ServicioDAO
         float $precio,
         int $duracionMin,
         string $categoria,
-        bool $activo
+        bool $activo,
+        ?string $imagen = null
     ): bool {
-        $stmt = $this->pdo->prepare(
-            "UPDATE servicio
-             SET nombre = ?, descripcion = ?, precio = ?, duracion_min = ?, categoria = ?, activo = ?
-             WHERE id_servicio = ?"
-        );
-        return $stmt->execute([
-            $nombre, $descripcion, $precio, $duracionMin, $categoria, (int)$activo, $id
-        ]);
+        // Si se sube una nueva imagen, actualizamos la columna
+        if ($imagen !== null) {
+            $stmt = $this->pdo->prepare(
+                "UPDATE servicio
+                 SET nombre = ?, descripcion = ?, precio = ?, duracion_min = ?, categoria = ?, activo = ?, imagen = ?
+                 WHERE id_servicio = ?"
+            );
+            return $stmt->execute([
+                $nombre, $descripcion, $precio, $duracionMin, $categoria, (int)$activo, $imagen, $id
+            ]);
+        } else {
+            // Si no se sube imagen, mantenemos la que ya tenía
+            $stmt = $this->pdo->prepare(
+                "UPDATE servicio
+                 SET nombre = ?, descripcion = ?, precio = ?, duracion_min = ?, categoria = ?, activo = ?
+                 WHERE id_servicio = ?"
+            );
+            return $stmt->execute([
+                $nombre, $descripcion, $precio, $duracionMin, $categoria, (int)$activo, $id
+            ]);
+        }
     }
 
     /** Baja lógica: no rompe citas históricas. */

@@ -104,7 +104,7 @@ p  { margin: 0 0 .9rem; }
     min-height: 78vh;
     background:
         linear-gradient(120deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.35) 100%),
-        url('../img/hero-barberia.jpg') center/cover no-repeat,
+        url('../img/hero-barberia.png') center/cover no-repeat,
         #1a1a1a;
     display: flex;
     align-items: center;
@@ -196,6 +196,15 @@ p  { margin: 0 0 .9rem; }
 .service-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+.img-corte-barba {
+  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), 
+                    url("../img/servicios/corte-barba.jpg");
+}
+
+.img-corte-clasico {
+  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), 
+                    url("../img/servicios/corte-clasico.jpg");
 }
 .service-card-img {
     width: 100%;

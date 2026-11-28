@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-11-2026 a las 12:32:31
+-- Tiempo de generación: 28-11-2026 a las 16:02:41
 -- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Versión de PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -154,6 +154,7 @@ CREATE TABLE `servicio` (
   `precio` decimal(10,2) NOT NULL,
   `duracion_min` smallint(5) UNSIGNED NOT NULL,
   `categoria` varchar(60) DEFAULT 'general',
+  `imagen` varchar(255) DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -161,13 +162,13 @@ CREATE TABLE `servicio` (
 -- Volcado de datos para la tabla `servicio`
 --
 
-INSERT INTO `servicio` (`id_servicio`, `nombre`, `descripcion`, `precio`, `duracion_min`, `categoria`, `activo`) VALUES
-(1, 'Corte clásico', 'Corte de cabello con tijera y máquina', 25.00, 30, 'cabello', 1),
-(2, 'Corte + barba', 'Corte de cabello y perfilado de barba', 40.00, 45, 'combo', 1),
-(3, 'Afeitado navaja', 'Afeitado tradicional con navaja y toalla caliente', 20.00, 20, 'barba', 1),
-(4, 'Perfilado de barba', 'Diseño y perfilado de barba', 18.00, 20, 'barba', 1),
-(5, 'Corte niño', 'Corte para menores de 12 años', 18.00, 25, 'cabello', 1),
-(6, 'Coloración', 'Tinte o coloración de cabello', 60.00, 60, 'color', 1);
+INSERT INTO `servicio` (`id_servicio`, `nombre`, `descripcion`, `precio`, `duracion_min`, `categoria`, `imagen`, `activo`) VALUES
+(1, 'Corte clásico', 'Corte de cabello con tijera y máquina', 25.00, 30, 'cabello', 'corte-clasico.jpg', 1),
+(2, 'Corte + barba', 'Corte de cabello y perfilado de barba', 40.00, 45, 'combo', 'corte-barba.jpg', 1),
+(3, 'Afeitado navaja', 'Afeitado tradicional con navaja y toalla caliente', 20.00, 20, 'barba', 'afeitado.jpg', 1),
+(4, 'Perfilado de barba', 'Diseño y perfilado de barba', 18.00, 20, 'barba', 'perfilado.jpg', 1),
+(5, 'Corte niño', 'Corte para menores de 12 años', 18.00, 25, 'cabello', 'corte-nino.jpg', 1),
+(6, 'Coloración', 'Tinte o coloración de cabello', 60.00, 60, 'color', 'coloracion.jpg', 1);
 
 -- --------------------------------------------------------
 
