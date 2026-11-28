@@ -1,0 +1,14 @@
+assets/img/
+  ├── hero-barberia.jpg       ← foto del barbero atendiendo (la del ejemplo)
+  ├── about-photo.jpg         ← foto del bloque verde circular (barbero trabajando)
+  ├── servicios/
+  │     ├── corte-clasico.jpg
+  │     ├── corte-barba.jpg
+  │     ├── afeitado.jpg
+  │     ├── perfilado.jpg
+  │     ├── corte-nino.jpg
+  │     └── coloracion.jpg
+  └── barberos/
+        ├── carlos.jpg
+        ├── luis.jpg
+        └── miguel.jpg

@@ -411,7 +411,7 @@ form button[type="submit"] { width: 100%; margin-top: .5rem; }
 
 /* ---------- Cabecera de página interna (mis citas, reservar) ---------- */
 .page-hero {
-    background: var(--c-cream);
+    background: #b3b8a7;
     padding: 3rem 0 2rem;
     border-bottom: 1px solid var(--c-line);
     margin-bottom: 2rem;

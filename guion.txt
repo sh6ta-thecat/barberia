@@ -1,0 +1,90 @@
+Aquí tienes un guion **mucho más detallado y profesional**, pensado para que lo leas de forma fluida mientras navegas por la página. Está dividido en **momentos exactos** (qué abrir, qué decir y qué resaltar). Está diseñado para una exposición de **6 a 8 minutos**.
+
+---
+
+# Guion de Presentación: Sistema de Gestión para Barbería
+
+## 🎬 Introducción (1 minuto)
+
+*(Muestra la pantalla de inicio pública)*
+
+**"Buenos días/tardes, profesor(a) y compañeros. Hoy les vengo a presentar el Sistema Web de Gestión de Citas y Servicios para Barbería.**
+
+**El objetivo de este proyecto nace de una necesidad real: las barberías suelen gestionar sus citas por WhatsApp o llamadas, lo que genera cruces de horarios, pérdida de tiempo y olvidos. Para solucionarlo, desarrollé un sistema web completo que automatiza las reservas, gestiona la agenda de los barberos y controla las reglas del negocio.**
+
+**A nivel técnico, el sistema está construido con PHP, MySQL, CSS y JavaScript, pero lo más importante es que utiliza un patrón de diseño DAO (Data Access Object), lo que significa que toda la lógica de negocio está separada y centralizada, garantizando la integridad de los datos."**
+
+## 🖥️ Parte 1: La Experiencia del Cliente (2 minutos)
+
+*(Empieza a desplazarte por la página de inicio)*
+
+**"Vamos a iniciar con la vista pública del cliente. Diseñé una interfaz moderna, inspirada en el estilo editorial de las barberías clásicas, totalmente responsive (adaptable a celulares) y con una navegación sencilla.**
+
+**Aquí el cliente puede ver los servicios ofrecidos, la duración de cada uno y el equipo de barberos."**
+
+*(Haz clic en "Reservar cita" o "Registrarme")*
+
+**"Para poder reservar, el sistema exige el registro del cliente. Esto no es una simple formalidad, es una regla de negocio estricta para evitar el 'spam' o citas falsas. El sistema valida que el correo y el teléfono sean únicos, y además limita a un máximo de 3 citas activas por persona."**
+
+*(Regístrate como cliente o inicia sesión con uno ya creado)*
+
+*(Ve a la pantalla de "Reservar cita")*
+
+**"Al entrar al formulario de reserva, nos encontramos con el corazón del sistema. El cliente selecciona un barbero y uno o varios servicios.**
+*(Haz clic en un barbero y en un servicio)*
+**Inmediatamente, el sistema calcula la duración total de los servicios y despliega las horas disponibles. Esto se hace mediante AJAX, sin recargar la página.**
+*(Muestra cómo se llena el selector de horas)*
+**El sistema es inteligente: no muestra horas en el pasado, respeta el horario de descanso de la barbería (por ejemplo, de 1 a 2 de la tarde), y bloquea automáticamente las horas donde el barbero ya tiene otra cita."**
+
+*(Confirma la reserva y ve a la pestaña "Mis citas")*
+
+**"Una vez reservada, el cliente entra a 'Mis citas'. Aquí ve el estado de su reserva (en este caso, 'Pendiente'). Si lo desea, puede cancelarla, pero con una restricción: solo puede cancelar hasta 2 horas antes de la cita. Pasado ese tiempo, el botón de cancelar desaparece."**
+
+## 👨‍💼 Parte 2: La Agenda del Barbero (2 minutos)
+
+*(Cierra sesión y entra al sistema con un usuario de tipo 'Barbero')*
+
+**"Ahora pasemos al otro lado del mostrador. Para los barberos desarrollé una herramienta de trabajo diario. En lugar de la típica tabla aburrida, diseñé un tablero de agenda semanal (tipo Kanban).**
+
+*(Señala la pantalla del tablero con las columnas de Lunes a Domingo)*
+
+**"De un solo vistazo, el barbero ve toda su semana. Las columnas son los días, y las tarjetas son las citas. El día de hoy está resaltado en amarillo.**
+
+**Cada tarjeta tiene un color según el estado: amarillo si está pendiente, azul si está confirmada y verde si ya se atendió.**
+*(Haz clic en una tarjeta o muestra las acciones)*
+**Aquí está la magia: el barbero no tiene que abrir ventanas emergentes ni formularios largos. Directamente en la tarjeta, puede hacer clic en los botones para confirmar, marcar como 'Atendida' o marcar como 'No asistió'. La interfaz se actualiza al instante.**
+*(Haz clic en el botón de 'Semana siguiente')*
+**Además, con los botones superiores, puede navegar entre semanas pasadas o futuras sin perderse."**
+
+## ⚙️ Parte 3: El Panel de Administración (1.5 minutos)
+
+*(Cierra sesión y entra con el usuario Admin)*
+
+**"Finalmente, llegamos al centro de control: el Panel de Administración. Aquí el dueño de la barbería tiene el poder total.**
+
+**En la sección 'Barberos', el admin puede dar de alta a un nuevo empleado. El sistema automáticamente le crea su usuario, su contraseña, su perfil y le asigna su horario de trabajo (de Lunes a Viernes de 9 a 19, y Sábados de 9 a 14).**
+
+*(Haz clic en la sección de Reportes)*
+
+**"Pero sin duda, lo más valioso para el negocio está en 'Reportes'. Aquí el administrador puede filtrar por fechas y ver exactamente cuánto ha facturado cada barbero, basándose únicamente en las citas que el barbero marcó como 'Atendidas'.**
+
+**Esto permite tomar decisiones sobre ventas, rendimiento del equipo y servicios más solicitados."**
+
+## 🏗️ Parte 4: Explicación Técnica (1 minuto)
+
+*(Vuelve al código o a un diagrama si tienes)*
+
+**"Para concluir, me gustaría resaltar la arquitectura del sistema. Todo está desarrollado bajo el patrón DAO.**
+**Esto significa que la capa de presentación (HTML/PHP) nunca toca la base de datos directamente. Las reglas de negocio críticas, como la validación de conflictos de horario, el cálculo de la hora de fin, o la restricción de las 2 horas para cancelar, viven en clases DAO separadas.**
+
+**Todo el sistema está protegido contra inyección SQL mediante PDO y sentencias preparadas. Las contraseñas se encriptan con `password_hash`. Y el diseño es 100% responsivo.**
+
+**Con esto damos por concluida la presentación. El sistema cumple con los objetivos: automatiza las reservas, reduce el ausentismo, organiza el trabajo del barbero y le da visibilidad financiera al administrador. Muchas gracias, quedo atento a sus preguntas."**
+
+---
+
+### 💡 Consejos finales para tu presentación:
+1. **Practica el ritmo:** No vayas con prisa. Cuando digas "el sistema calcula automáticamente", espera un segundo a que el AJAX cargue las horas, para que el público lo vea.
+2. **Prepara los datos:** Asegúrate de que el barbero con el que vas a entrar tenga al menos 3 citas de prueba creadas en esa semana para que el tablero se vea lleno y atractivo.
+3. **No leas el guion:** Léelo varias veces para memorizar las ideas clave. Puedes tener una hoja de apoyo con estas viñetas para no perderte.
+4. **Usa el mouse para guiar:** Cuando hables de los colores de las tarjetas, pasa el cursor sobre ellas; cuando hables de reportes, señala la columna de ingresos.

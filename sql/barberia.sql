@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 21-11-2026 a las 12:23:41
+-- Tiempo de generación: 28-11-2026 a las 12:32:31
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -77,6 +77,13 @@ CREATE TABLE `cita` (
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `cita`
+--
+
+INSERT INTO `cita` (`id_cita`, `id_cliente`, `id_barbero`, `fecha`, `hora_inicio`, `hora_fin`, `estado`, `notas`, `created_at`, `updated_at`) VALUES
+(1, 5, 2, '2026-12-03', '11:00:00', '11:30:00', 'pendiente', NULL, '2026-11-28 06:09:43', '2026-11-28 06:09:43');
+
 -- --------------------------------------------------------
 
 --
@@ -88,6 +95,13 @@ CREATE TABLE `cita_servicio` (
   `id_servicio` int(10) UNSIGNED NOT NULL,
   `precio_aplicado` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cita_servicio`
+--
+
+INSERT INTO `cita_servicio` (`id_cita`, `id_servicio`, `precio_aplicado`) VALUES
+(1, 1, 25.00);
 
 -- --------------------------------------------------------
 
@@ -177,10 +191,11 @@ CREATE TABLE `usuario` (
 --
 
 INSERT INTO `usuario` (`id_usuario`, `nombre`, `email`, `telefono`, `password_hash`, `rol`, `activo`, `fecha_registro`) VALUES
-(1, 'Administrador', 'admin@barberia.local', '999000001', '$2y$10$QL6WdHLZAUbqWxH/wnBwTO9QCtVvee3QmyK/oMWTx0jfXQf2A7N5m', 'admin', 1, '2026-11-20 17:44:11'),
-(2, 'Carlos Ramírez', 'carlos@barberia.local', '999000002', '$2y$10$R9pRX7vwFEs83iR1CuW8JuQ1qDggPofDRIENj0AUMW9sj2lEX9r/a', 'barbero', 1, '2026-11-20 17:44:12'),
-(3, 'Luis Torres', 'luis@barberia.local', '999000003', '$2y$10$ggw0bUB6xEiBo43w55t2RulPnMTdTIHLRFuMkcUCV/YH53w8Xow9q', 'barbero', 1, '2026-11-20 17:44:12'),
-(4, 'Miguel Sánchez', 'miguel@barberia.local', '999000004', '$2y$10$mDzvwVoEbEl8EkTm3b503umdyIZZsxjkTlcaKk4KPjE6OeHwd4UJC', 'barbero', 1, '2026-11-20 17:44:12');
+(1, 'Administrador', 'admin@barberia.local', '999000001', '$2y$10$QT3dVcUf44MBLzPvoWbZd.FzmjqDw7Ehx0zbyVP597zR5VT0QLBai', 'admin', 1, '2026-11-20 17:44:11'),
+(2, 'Carlos Ramírez', 'carlos@barberia.local', '999000002', '$2y$10$7.Ym1775A408OmwGpiZyhuzmr41V233SurYtg3eAycIhUNXRNqEhu', 'barbero', 1, '2026-11-20 17:44:12'),
+(3, 'Luis Torres', 'luis@barberia.local', '999000003', '$2y$10$moWHv4JTY0RRe8EmWZ1QQef97F3Dtdn4nHpS5aJ40EWUT0go4KYkK', 'barbero', 1, '2026-11-20 17:44:12'),
+(4, 'Miguel Sánchez', 'miguel@barberia.local', '999000004', '$2y$10$lSKsTNs2CBaYWnmpN1fpke0wlCXQof0x4TZnGdiKXuV2oOGtFdHWu', 'barbero', 1, '2026-11-20 17:44:12'),
+(5, 'gato', 'a@gmail.com', '123456789', '$2y$10$GDHqDsthMmap3RqYABI2bO.H0Tb1Fk6T20pAT/v7HA3qYbBASeM1S', 'cliente', 1, '2026-11-28 06:08:43');
 
 --
 -- Índices para tablas volcadas
@@ -259,7 +274,7 @@ ALTER TABLE `bloqueo_barbero`
 -- AUTO_INCREMENT de la tabla `cita`
 --
 ALTER TABLE `cita`
-  MODIFY `id_cita` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_cita` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `horario_barbero`
@@ -277,7 +292,7 @@ ALTER TABLE `servicio`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_usuario` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_usuario` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restricciones para tablas volcadas

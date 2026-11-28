@@ -2,8 +2,6 @@
 /**
  * includes/barbero_header.php
  * Cabecera del panel BARBERO (rol 'barbero').
- * Interfaz distinta: menú más compacto, acento distinto (verde/dorado),
- * y datos útiles para el barbero (fecha, agenda del día).
  */
 require_once __DIR__ . '/layout.php';
 
@@ -24,17 +22,14 @@ render_html_head($titulo);
         </div>
         <nav class="panel-nav">
             <span class="panel-nav-label">Mi trabajo</span>
-            <a href="<?= BASE_URL ?>/barbero/agenda.php?fecha=<?= date('Y-m-d') ?>"
-               class="panel-link <?= $seccion==='agenda'?'is-active':'' ?>">
-                <span class="ico">📅</span> Agenda de hoy
+            <a href="<?= BASE_URL ?>/barbero/agenda.php" class="panel-link <?= $seccion==='agenda'?'is-active':'' ?>">
+                <span class="ico">📅</span> Mi semana
             </a>
-            <a href="<?= BASE_URL ?>/barbero/agenda.php?fecha=<?= date('Y-m-d', strtotime('+1 day')) ?>"
-               class="panel-link">
-                <span class="ico">➡️</span> Mañana
+            <a href="<?= BASE_URL ?>/barbero/agenda.php?semana=<?= date('Y-m-d', strtotime('+7 days')) ?>" class="panel-link">
+                <span class="ico">➡️</span> Próxima semana
             </a>
-            <a href="<?= BASE_URL ?>/barbero/agenda.php?fecha=<?= date('Y-m-d', strtotime('+7 days')) ?>"
-               class="panel-link">
-                <span class="ico">🗓️</span> Próxima semana
+            <a href="<?= BASE_URL ?>/barbero/agenda.php?semana=<?= date('Y-m-d', strtotime('+14 days')) ?>" class="panel-link">
+                <span class="ico">🗓️</span> En dos semanas
             </a>
 
             <span class="panel-nav-label">Sistema</span>

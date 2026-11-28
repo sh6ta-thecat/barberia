@@ -5,60 +5,59 @@ require_once __DIR__ . '/../services/CitaService.php';
 requireRol('cliente');
 $u = usuarioActual();
 
-// Acción de cancelar
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'cancelar') {
-    $idCita = (int)($_POST['id_cita'] ?? 0);
     $svc = new CitaService();
-    $res = $svc->cancelar($idCita, $u['id_usuario']);
-    if ($res['exito']) {
-        flash('success', 'Cita cancelada.');
-    } else {
-        flash('error', $res['msg']);
-    }
-    header('Location: ' . BASE_URL . '/mis_citas.php');
-    exit;
+    $res = $svc->cancelar((int)($_POST['id_cita'] ?? 0), $u['id_usuario']);
+    flash($res['exito'] ? 'success' : 'error', $res['exito'] ? 'Cita cancelada.' : $res['msg']);
+    header('Location: ' . BASE_URL . '/mis_citas.php'); exit;
 }
 
-$svc = new CitaService();
-$citas = $svc->citasDeCliente($u['id_usuario']);
+$citas = (new CitaService())->citasDeCliente($u['id_usuario']);
 
 $titulo = 'Mis citas';
 include __DIR__ . '/../includes/header.php';
 include __DIR__ . '/../includes/navbar.php';
 ?>
 
-<section>
-    <div class="row-between">
-        <h1>Mis citas</h1>
+<div class="page-hero">
+    <div class="container row-between">
+        <div>
+            <h1>Mis citas</h1>
+            <p>Consulta el estado de tus reservas y cancela si lo necesitas.</p>
+        </div>
         <a class="btn" href="<?= BASE_URL ?>/reservar.php">+ Nueva reserva</a>
     </div>
+</div>
+
+<div class="container">
+    <?php foreach (getFlashes() as $f): ?>
+        <div class="alert alert-<?= htmlspecialchars($f['tipo']) ?>"><?= htmlspecialchars($f['msg']) ?></div>
+    <?php endforeach; ?>
 
     <?php if (!$citas): ?>
-        <p class="meta">Aún no tienes citas. <a href="<?= BASE_URL ?>/reservar.php">Reserva la primera</a>.</p>
+        <div class="empty-state">
+            <h3>Aún no tienes citas</h3>
+            <p>Reserva tu primera cita y empieza a disfrutar del servicio.</p>
+            <a class="btn mt-2" href="<?= BASE_URL ?>/reservar.php">Reservar ahora</a>
+        </div>
     <?php else: ?>
         <table class="table">
             <thead>
             <tr>
-                <th>#</th>
-                <th>Fecha</th>
-                <th>Hora</th>
-                <th>Barbero</th>
-                <th>Servicios</th>
-                <th>Total</th>
-                <th>Estado</th>
-                <th></th>
+                <th>#</th><th>Fecha</th><th>Hora</th><th>Barbero</th>
+                <th>Servicios</th><th>Total</th><th>Estado</th><th></th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($citas as $c):
-                $esActiva = in_array($c['estado'], ['pendiente', 'confirmada'], true);
+                $activa = in_array($c['estado'], ['pendiente','confirmada'], true);
                 $inicio = strtotime($c['fecha'] . ' ' . $c['hora_inicio']);
-                $cancelable = $esActiva && ($inicio - time()) >= CANCELACION_MIN_MINUTOS * 60;
+                $cancelable = $activa && ($inicio - time()) >= CANCELACION_MIN_MINUTOS * 60;
             ?>
                 <tr>
                     <td><?= (int)$c['id_cita'] ?></td>
                     <td><?= htmlspecialchars(date('d/m/Y', strtotime($c['fecha']))) ?></td>
-                    <td><?= htmlspecialchars(substr($c['hora_inicio'], 0, 5)) ?>–<?= htmlspecialchars(substr($c['hora_fin'], 0, 5)) ?></td>
+                    <td><?= htmlspecialchars(substr($c['hora_inicio'],0,5)) ?>–<?= htmlspecialchars(substr($c['hora_fin'],0,5)) ?></td>
                     <td><?= htmlspecialchars($c['barbero_nombre']) ?></td>
                     <td><?= htmlspecialchars($c['servicios'] ?? '') ?></td>
                     <td>S/ <?= number_format((float)$c['total'], 2) ?></td>
@@ -68,9 +67,9 @@ include __DIR__ . '/../includes/navbar.php';
                             <form method="post" onsubmit="return confirm('¿Cancelar esta cita?');">
                                 <input type="hidden" name="accion" value="cancelar">
                                 <input type="hidden" name="id_cita" value="<?= (int)$c['id_cita'] ?>">
-                                <button class="btn-danger" type="submit">Cancelar</button>
+                                <button class="btn-danger btn-sm" type="submit">Cancelar</button>
                             </form>
-                        <?php elseif ($esActiva): ?>
+                        <?php elseif ($activa): ?>
                             <small class="meta">No cancelable</small>
                         <?php endif; ?>
                     </td>
@@ -79,6 +78,6 @@ include __DIR__ . '/../includes/navbar.php';
             </tbody>
         </table>
     <?php endif; ?>
-</section>
+</div>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

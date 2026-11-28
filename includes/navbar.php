@@ -1,5 +1,4 @@
 <?php
-/** includes/navbar.php — topbar minimalista */
 $u = usuarioActual();
 ?>
 <header class="topbar">
